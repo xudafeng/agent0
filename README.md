@@ -130,7 +130,15 @@ pnpm test:desktop
 pnpm eval
 ```
 
-The desktop smoke test uses an isolated temporary profile and a local mock model endpoint; it does not use your API keys. Evaluation calls your configured real model.
+The desktop smoke test uses an isolated temporary profile and a local mock model endpoint; it does not use your API keys.
+
+### Runtime evaluation
+
+Run `pnpm eval` with your configured model. This makes billable requests. Each case starts a fresh runtime with temporary storage, a five-turn limit and a 90-second run timeout. External MCP servers, Jev routing, skills and web tools are disabled. Only `add`, `multiply` and `memory_remember` are available.
+
+The suite checks a direct answer, two dependent arithmetic calls in separate turns, and the exact content and scope of a saved memory. A correct final answer alone cannot pass the tool cases. Each line reports the verdict, steps, tool names and elapsed milliseconds, or a runtime error. The process exits with code 1 if any case fails. Temporary traces and state are removed after each case.
+
+For an offline check, run `node --import tsx --test tests/eval.test.ts`. This exercises the CLI against a local scripted model, including incorrect runs.
 
 ## Computer backend
 
